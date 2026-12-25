@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SafeDiff · Pikachu car (short film renderer)</title>
+<style>
+  :root{ --bg:#05070a; --ink:#f2f4f7; --ink2:#aab3bd; --ink3:#6c7682; --pika:#ffd02a; --med:#ff9248; --ours:#3fe0c5;
+         --risk:#ff5a5a; --safe:#49d97a; --bar:112px; }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;
+    font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  canvas{display:block}
+  .lb{position:absolute;left:0;right:0;height:var(--bar);background:#000;z-index:5}
+  #top{top:0} #bot{bottom:0}
+  .kick{font-family:Bahnschrift,"Segoe UI",sans-serif;font-weight:400;letter-spacing:.22em;text-transform:uppercase;font-size:15px;color:var(--ink3)}
+  #top .row{position:absolute;left:64px;right:64px;bottom:22px;display:flex;justify-content:space-between;align-items:baseline}
+  #top .kick b{color:var(--pika);font-weight:600}
+  #bot .wrap{position:absolute;left:64px;right:64px;top:20px;display:flex;justify-content:space-between;align-items:flex-start;gap:40px}
+  #bot h2{margin:0;font-size:31px;font-weight:600;letter-spacing:-.01em}
+  #bot p{margin:5px 0 0;font-size:18.5px;color:var(--ink2);font-weight:350;max-width:1060px}
+  #bot .side{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:4px}
+  #bot .side .kick{font-size:13px}
+  #bot .side .v{font-size:27px;font-weight:600;margin-top:2px}
+  #bot .side .v span{color:var(--ink3);font-weight:400;font-size:20px}
+  .fadeable{transition:none}
+  .lbl{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;font-size:16px;font-weight:600;letter-spacing:.01em;
+    text-shadow:0 1px 2px #000,0 0 10px rgba(0,0,0,.9);transform:translate(-50%,-160%)}
+  .lbl.below{transform:translate(-50%,70%)}
+  .lbl i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:2px}
+  #card{position:absolute;inset:0;z-index:10;background:#000;display:flex;align-items:center;justify-content:center;opacity:0}
+  #card .in{text-align:center}
+  #card h1{font-size:76px;font-weight:600;letter-spacing:-.025em;margin:14px 0 8px;line-height:1.05}
+  #card h1 .y{color:var(--pika)}
+  #card p{font-size:24px;color:var(--ink2);font-weight:350;margin:6px 0}
+  #card .grid{display:grid;grid-template-columns:260px 300px 300px;margin:34px auto 0;text-align:left;font-variant-numeric:tabular-nums}
+  #card .grid div{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:25px}
+  #card .grid .h{font-family:Bahnschrift,sans-serif;letter-spacing:.2em;font-size:14px;color:var(--ink3);text-transform:uppercase}
+  #card .grid .k{color:var(--ink2);font-size:19px;padding-top:17px}
+  #card .end{margin-top:34px;font-size:27px;font-weight:600}
+  #card .end b{color:var(--ours)}
+  #card .fn{margin-top:20px;font-size:15px;color:var(--ink3)}
+</style>
+</head>
+<body>
+<div id="labels"></div>
+<div id="top" class="lb"><div class="row"><div class="kick" id="tl"></div><div class="kick" id="tr"></div></div></div>
+<div id="bot" class="lb"><div class="wrap"><div><h2 id="ttl"></h2><p id="txt"></p></div><div class="side" id="side"></div></div></div>
+<div id="card"><div class="in" id="cardIn"></div></div>
+
+<script src="../../../results/4_visuals/3_interactive/lib/three.min.js"></script>
+<script src="../../../results/4_visuals/3_interactive/lib/CopyShader.js"></script>
+<script src="../../../results/4_visuals/3_interactive/lib/LuminosityHighPassShader.js"></script>
+<script src="../../../results/4_visuals/3_interactive/lib/EffectComposer.js"></script>
+<script src="../../../results/4_visuals/3_interactive/lib/RenderPass.js"></script>
+<script src="../../../results/4_visuals/3_interactive/lib/ShaderPass.js"></script>
+<script src="../../../results/4_visuals/3_interactive/lib/UnrealBloomPass.js"></script>
+<script src="../../../results/4_visuals/3_interactive/lib/LineSegmentsGeometry.js"></script>
+<script src="../../../results/4_visuals/3_interactive/lib/LineGeometry.js"></script>
+<script src="../../../results/4_visuals/3_interactive/lib/LineMaterial.js"></script>
+<script src="../../../results/4_visuals/3_interactive/lib/LineSegments2.js"></script>
+<script src="pikachu_data.js"></script>
+<script>
+"use strict";
+const D = window.PIKACHU_DATA;
+const Q = new URLSearchParams(location.search);
+const $ = id => document.getElementById(id);
+
+const NT = 31, SAFE = 1.0;
+const COL = {
+  bg: 0x05070a, pika: 0xc99b00, pikaEdge: 0xffe14d, nbr: 0xb9c0c9, nbrBody: 0x1a1f26,
+  cand: 0x7fb4ff, risk: 0xff5a5a, safe: 0x49d97a, med: 0xff9248, ours: 0x3fe0c5, fc: 0xffc53d,
+  curb: 0x6f7c8a, lane: 0x343e4a, virt: 0x1f262e
+};
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const span = (T, a, b) => clamp((T - a) / (b - a));
+const lerp = (a, b, u) => a + (b - a) * u;
+const pc = x => (100 * x).toFixed(2) + "%";
+const loc = D.location.replace(/^DR_/, "").replace(/_/g, " ").replace("GL", "").trim();
+const words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+               "thirteen", "fourteen", "fifteen", "sixteen"];
+const cap = s => s[0].toUpperCase() + s.slice(1);
+
+function makePart(key, P, extra) {
+  return Object.assign({
+    key, states: P.states, cands: P.cands, gru: P.gru, radius: P.radius, fcGap: P.fcGap, cost: P.cost,
+    base: P.picks.medoid, ours: P.picks.ours, gapBase: P.gapT.medoid, gapOurs: P.gapT.ours
+  }, extra);
+}
+const PARTS = [
+  makePart("ddpm", D.ddpm, {
+    no: 1, name: "DDPM", oursName: "SafeDiff", steps: 100, dot: 0xb79bff,
+    TM: {scene: [0, 3.4], diff: [3.4, 11.4], denoise: [3.7, 10.2], smooth: null, fc: [11.4, 14.4], score: [14.4, 20],
+         drive: [20, 27], res: [27, 31]},
+    R: D.main.medoid, O: D.main.safediff, Hm: D.main.recorded_ego, ms: D.latency.ddpm
+  }),
+  makePart("ddim", D.ddim, {
+    no: 2, name: "DDIM", oursName: "SafeDiff-CP", steps: 10, dot: 0x7fc0ff,
+    TM: {scene: [0, 1.6], diff: [1.6, 8], denoise: [1.9, 5.6], smooth: [5.6, 7.2], fc: [8, 11], score: [11, 16.6],
+         drive: [16.6, 23.6], res: [23.6, 27.6]},
+    R: D.ext.medoid, O: D.ext.safediff_cp, Hm: D.ext.recorded_ego, ms: D.latency.ddim
+  })
+];
+const CH = ["scene", "diff", "fc", "score", "drive", "res"];
+const INTRO = 4, BETWEEN = 2.6, OUTRO = 7;
+const G1 = INTRO, G2 = G1 + PARTS[0].TM.res[1] + BETWEEN, G3 = G2 + PARTS[1].TM.res[1];
+const TEND = G3 + OUTRO;
+
+const renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
+renderer.setPixelRatio(1);
+renderer.setSize(innerWidth, innerHeight);
+renderer.setClearColor(COL.bg);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.4;
+document.body.prepend(renderer.domElement);
+const scene3 = new THREE.Scene();
+scene3.fog = new THREE.FogExp2(COL.bg, 0.0095);
+const camera = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.5, 2000);
+scene3.add(new THREE.HemisphereLight(0xcfe0ff, 0x0a0c10, 0.8));
+const sun = new THREE.DirectionalLight(0xfff3e0, 1.0); sun.position.set(-30, 60, 20); scene3.add(sun);
+const composer = new THREE.EffectComposer(renderer);
+composer.addPass(new THREE.RenderPass(scene3, camera));
+composer.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.62, 0.5, 0.2));
+const VIG = {uniforms: {tDiffuse: {value: null}, seed: {value: 0}}, vertexShader:
+  "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+  fragmentShader: "uniform sampler2D tDiffuse; uniform float seed; varying vec2 vUv;" +
+  "float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)) + seed) * 43758.5453); }" +
+  "void main(){ vec4 c = texture2D(tDiffuse, vUv); vec2 d = vUv - 0.5; float v = smoothstep(0.85, 0.25, length(d * vec2(1.25, 1.0)));" +
+  "c.rgb *= mix(0.68, 1.0, v); c.rgb += (h(vUv * 1000.0) - 0.5) * 0.018; gl_FragColor = c; }"};
+const vigPass = new THREE.ShaderPass(VIG); composer.addPass(vigPass);
+{
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), new THREE.MeshBasicMaterial({color: 0x07090d}));
+  g.rotation.x = -Math.PI / 2; g.position.y = -0.05; scene3.add(g);
+  const grid = new THREE.GridHelper(400, 80, 0x121820, 0x0b1016); grid.position.y = -0.02; scene3.add(grid);
+}
+const dotTex = (() => {
+  const c = document.createElement("canvas"); c.width = c.height = 64;
+  const x = c.getContext("2d"), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.3, "rgba(255,255,255,.7)"); g.addColorStop(1, "rgba(255,255,255,0)");
+  x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c);
+})();
+
+const V = (x, y, h = 0) => new THREE.Vector3(x, h, -y);
+function upsample(pts, times, sub = 3) {
+  const P = [], T = [], n = pts.length;
+  for (let i = 0; i < n - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(n - 1, i + 2)];
+    for (let s = 0; s < sub; s++) {
+      const u = s / sub, u2 = u * u, u3 = u2 * u;
+      const f = (a, b, c, d) => 0.5 * ((2 * b) + (-a + c) * u + (2 * a - 5 * b + 4 * c - d) * u2 + (-a + 3 * b - 3 * c + d) * u3);
+      P.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]);
+      T.push(lerp(times[i], times[i + 1], u));
+    }
+  }
+  P.push(pts[n - 1]); T.push(times[n - 1]);
+  return {P, T};
+}
+class Tube {
+  constructor(pts, times, radius, material, radial = 8) {
+    const {P, T} = upsample(pts, times);
+    this.P = P; this.T = T; this.radial = radial;
+    const n = P.length;
+    this.geo = new THREE.BufferGeometry();
+    this.pos = new Float32Array(n * radial * 3);
+    this.geo.setAttribute("position", new THREE.BufferAttribute(this.pos, 3));
+    const idx = [];
+    for (let i = 0; i < n - 1; i++) for (let j = 0; j < radial; j++) {
+      const a = i * radial + j, b = i * radial + (j + 1) % radial, c = a + radial, d = b + radial;
+      idx.push(a, c, b, b, c, d);
+    }
+    this.geo.setIndex(idx);
+    this.mesh = new THREE.Mesh(this.geo, material);
+    this.mesh.frustumCulled = false;
+    this.setRadius(radius); this.reveal(1);
+  }
+  setRadius(r) {
+    if (this.r !== undefined && Math.abs(this.r - r) < 1e-3) return;
+    this.r = r;
+    const P = this.P, n = P.length, R = this.radial;
+    const c = P.map(p => V(p[0], p[1], 0.3)), up = new THREE.Vector3(0, 1, 0);
+    const tan = new THREE.Vector3(), nrm = new THREE.Vector3(), bin = new THREE.Vector3();
+    for (let i = 0; i < n; i++) {
+      tan.subVectors(c[Math.min(n - 1, i + 1)], c[Math.max(0, i - 1)]);
+      if (tan.lengthSq() < 1e-8) tan.set(1, 0, 0);
+      tan.normalize(); nrm.crossVectors(tan, up);
+      if (nrm.lengthSq() < 1e-6) nrm.set(1, 0, 0); else nrm.normalize();
+      bin.crossVectors(nrm, tan).normalize();
+      for (let j = 0; j < R; j++) {
+        const a = j / R * Math.PI * 2, ca = Math.cos(a) * r, sa = Math.sin(a) * r, k = (i * R + j) * 3;
+        this.pos[k] = c[i].x + nrm.x * ca + bin.x * sa;
+        this.pos[k + 1] = c[i].y + nrm.y * ca + bin.y * sa;
+        this.pos[k + 2] = c[i].z + nrm.z * ca + bin.z * sa;
+      }
+    }
+    this.geo.attributes.position.needsUpdate = true;
+  }
+  reveal(frac) { this.geo.setDrawRange(0, Math.round(clamp(frac) * (this.P.length - 1)) * this.radial * 6); }
+  revealTime(tmax) {
+    let k = 0; while (k < this.T.length - 1 && this.T[k + 1] <= tmax + 1e-6) k++;
+    this.geo.setDrawRange(0, k * this.radial * 6);
+  }
+}
+class Ribbon {
+  constructor(pts, times, halfW, color) {
+    const {P, T} = upsample(pts, times, 2);
+    const W = upsample(halfW.map(w => [w, 0]), times, 2).P.map(p => p[0]);
+    const n = P.length; this.n = n;
+    const pos = new Float32Array(n * 6), col = new Float32Array(n * 6), base = new THREE.Color(color);
+    for (let i = 0; i < n; i++) {
+      const a = P[Math.max(0, i - 1)], b = P[Math.min(n - 1, i + 1)];
+      let dx = b[0] - a[0], dy = b[1] - a[1]; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
+      const w = W[i], l3 = V(P[i][0] - dy * w, P[i][1] + dx * w, 0.06), r3 = V(P[i][0] + dy * w, P[i][1] - dx * w, 0.06);
+      pos.set([l3.x, l3.y, l3.z, r3.x, r3.y, r3.z], i * 6);
+      const f = 0.3 * (1 - 0.7 * T[i] / 3);
+      col.set([base.r * f, base.g * f, base.b * f, base.r * f, base.g * f, base.b * f], i * 6);
+    }
+    this.geo = new THREE.BufferGeometry();
+    this.geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    this.geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+    const idx = [];
+    for (let i = 0; i < n - 1; i++) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+    this.geo.setIndex(idx);
+    this.mat = new THREE.MeshBasicMaterial({vertexColors: true, transparent: true, blending: THREE.AdditiveBlending,
+      depthWrite: false, side: THREE.DoubleSide});
+    this.mesh = new THREE.Mesh(this.geo, this.mat); this.mesh.frustumCulled = false;
+  }
+  reveal(frac) { this.geo.setDrawRange(0, Math.round(clamp(frac) * (this.n - 1)) * 6); }
+}
+function makeCar(len, wid, edge, body, pika = false) {
+  const g = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({color: body, roughness: 0.45, metalness: 0.2, transparent: true,
+    emissive: pika ? 0x161000 : 0x000000});
+  const b = new THREE.Mesh(new THREE.BoxGeometry(len, 0.9, wid), mat); b.position.y = 0.65; g.add(b);
+  const c = new THREE.Mesh(new THREE.BoxGeometry(len * 0.52, 0.55, wid * 0.86), mat); c.position.set(-len * 0.06, 1.37, 0); g.add(c);
+  const em = new THREE.LineBasicMaterial({color: edge, transparent: true, opacity: 0.8});
+  for (const m of [b, c]) { const e = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), em); e.position.copy(m.position); g.add(e); }
+  const hl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.18, wid * 0.8), new THREE.MeshBasicMaterial({color: 0xffffff}));
+  hl.position.set(len / 2 + 0.02, 0.75, 0); g.add(hl);
+  if (pika) {
+    const bolt = new THREE.Shape();
+    [[-0.55, 0.12], [0.05, 0.12], [-0.12, -0.02], [0.55, -0.02], [-0.05, -0.16], [0.1, -0.03], [-0.55, -0.03]]
+      .forEach(([x, y], i) => i ? bolt.lineTo(x * len * 0.5, y * wid * 2.2) : bolt.moveTo(x * len * 0.5, y * wid * 2.2));
+    const bg = new THREE.ShapeGeometry(bolt); bg.rotateX(-Math.PI / 2);
+    const bm = new THREE.Mesh(bg, new THREE.MeshBasicMaterial({color: 0x1a1200, transparent: true, side: THREE.DoubleSide}));
+    bm.position.set(-len * 0.06, 1.66, 0); g.add(bm);
+    g.userData.bolt = bm.material;
+  }
+  g.userData.mat = mat; g.userData.em = em;
+  return g;
+}
+function setCarOpacity(car, o) {
+  car.userData.mat.opacity = o; car.userData.em.opacity = 0.8 * o;
+  if (car.userData.bolt) car.userData.bolt.opacity = o;
+  car.visible = o > 0.01;
+}
+const labels = [];
+function label(html, color, cls = "") {
+  const el = document.createElement("div"); el.className = "lbl " + cls; el.style.color = color;
+  el.innerHTML = "<i style='background:" + color + "'></i>" + html;
+  $("labels").appendChild(el);
+  const L = {el, pos: new THREE.Vector3(), show: false, op: 1}; labels.push(L); return L;
+}
+function placeLabels() {
+  const v = new THREE.Vector3();
+  for (const L of labels) {
+    if (!L.show || L.op < 0.02) { L.el.style.display = "none"; continue; }
+    v.copy(L.pos).project(camera);
+    if (v.z > 1 || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05) { L.el.style.display = "none"; continue; }
+    L.el.style.display = "block"; L.el.style.opacity = L.op;
+    L.el.style.left = ((v.x + 1) / 2 * innerWidth) + "px";
+    L.el.style.top = ((1 - v.y) / 2 * innerHeight) + "px";
+  }
+}
+function headingSeries(P, yaw0) {
+  const out = []; let y = yaw0;
+  for (let i = 0; i < P.length; i++) {
+    if (!P[i]) { out.push(y); continue; }
+    let j = i + 1; while (j < P.length && !P[j]) j++;
+    let k = i - 1; while (k >= 0 && !P[k]) k--;
+    const a = k >= 0 ? P[k] : P[i], b = j < P.length ? P[j] : P[i];
+    if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 0.25) y = Math.atan2(b[1] - a[1], b[0] - a[0]);
+    out.push(y);
+  }
+  return out;
+}
+
+let W = null;
+const TIMES = Array.from({length: NT}, (_, i) => i / 10);
+function disposeWorld() {
+  if (!W) return;
+  scene3.remove(W.root);
+  W.root.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m.dispose()); });
+  for (const L of labels) L.el.remove();
+  labels.length = 0;
+}
+function buildWorld(S) {
+  disposeWorld();
+  const root = new THREE.Group(); scene3.add(root);
+  const w = {root, S};
+  const res = new THREE.Vector2(innerWidth, innerHeight);
+  w.lineMats = [];
+  for (const K of [{k: 0, c: COL.curb, lw: 2.0}, {k: 1, c: COL.lane, lw: 1.3}, {k: 2, c: COL.virt, lw: 0.9}]) {
+    const seg = [];
+    for (const m of D.map) if (m.k === K.k) for (let i = 0; i < m.p.length - 1; i++) {
+      const a = V(m.p[i][0], m.p[i][1], 0.02), b = V(m.p[i + 1][0], m.p[i + 1][1], 0.02);
+      seg.push(a.x, a.y, a.z, b.x, b.y, b.z);
+    }
+    if (!seg.length) continue;
+    const g = new THREE.LineSegmentsGeometry(); g.setPositions(seg);
+    const mat = new THREE.LineMaterial({color: K.c, linewidth: K.lw, transparent: true, opacity: 1, resolution: res});
+    w.lineMats.push(mat); root.add(new THREE.LineSegments2(g, mat));
+  }
+  const eh = D.egoHist, o = eh[eh.length - 1];
+  const yaw0 = Math.atan2(eh[eh.length - 1][1] - eh[eh.length - 4][1], eh[eh.length - 1][0] - eh[eh.length - 4][0]) || 0;
+  w.ego = makeCar(D.egoSize[0], D.egoSize[1], COL.pikaEdge, COL.pika, true); root.add(w.ego);
+  w.ego.position.copy(V(o[0], o[1])); w.ego.rotation.y = Math.abs(yaw0) < 1.2 ? yaw0 : 0;
+  w.egoTrail = new Tube(eh, eh.map(() => 0), 0.13, new THREE.MeshBasicMaterial({color: 0xd9a900, transparent: true, opacity: 0.75}), 6);
+  root.add(w.egoTrail.mesh);
+  w.egoLabel = label("Pikachu car", "#ffd02a");
+  {
+    const g = new THREE.BufferGeometry().setFromPoints([o, ...D.egoFut].map(p => V(p[0], p[1], 0.3)));
+    w.human = new THREE.Line(g, new THREE.LineDashedMaterial({color: 0xffffff, dashSize: 0.8, gapSize: 0.6, transparent: true, opacity: 0}));
+    w.human.computeLineDistances(); root.add(w.human);
+  }
+  w.nbrs = D.nbrs.map((n, i) => {
+    const P = new Array(NT).fill(null);
+    P[0] = n.h[n.h.length - 1];
+    n.ft.forEach((k, j) => { P[k + 1] = n.f[j]; });
+    const yaws = headingSeries(P, n.yaw);
+    const car = makeCar(n.size[0], n.size[1], COL.nbr, COL.nbrBody);
+    car.position.copy(V(P[0][0], P[0][1])); car.rotation.y = n.yaw; root.add(car);
+    const trail = new Tube(n.h, n.h.map(() => 0), 0.08, new THREE.MeshBasicMaterial({color: COL.nbr, transparent: true, opacity: 0.25}), 5);
+    root.add(trail.mesh);
+    const known = [], kt = [];
+    P.forEach((p, k) => { if (p) { known.push(p); kt.push(k / 10); } });
+    const wl = known.length > 1 ? new Tube(known, kt, 0.09, new THREE.MeshBasicMaterial({color: COL.nbr, transparent: true, opacity: 0.35}), 6) : null;
+    if (wl) root.add(wl.mesh);
+    const fpts = [P[0], ...S.gru[i]];
+    const halfW = TIMES.map((t, k) => n.size[1] / 2 + (k === 0 ? 0 : S.radius[k - 1]));
+    const rib = new Ribbon(fpts, TIMES, halfW, COL.fc); root.add(rib.mesh);
+    const fline = new Tube(fpts, TIMES, 0.05, new THREE.MeshBasicMaterial({color: COL.fc, transparent: true, opacity: 0.8}), 5);
+    root.add(fline.mesh);
+    return {P, yaws, car, trail, wl, rib, fline};
+  });
+  const K = S.cands.length;
+  w.cands = S.cands.map((c, i) => {
+    const mat = new THREE.MeshBasicMaterial({color: COL.cand, transparent: true, opacity: 1});
+    const tube = new Tube([o, ...c], TIMES, 0.13, mat, 8);
+    root.add(tube.mesh);
+    return {tube, mat, pts: [o, ...c], risky: S.fcGap[i] < SAFE};
+  });
+  w.nRisky = w.cands.filter(c => c.risky).length;
+  {
+    const g = new THREE.BufferGeometry();
+    w.ppos = new Float32Array(K * 30 * 3);
+    g.setAttribute("position", new THREE.BufferAttribute(w.ppos, 3));
+    w.pmat = new THREE.PointsMaterial({color: S.dot, size: 1.1, map: dotTex, transparent: true, depthWrite: false,
+      blending: THREE.AdditiveBlending});
+    w.points = new THREE.Points(g, w.pmat); w.points.frustumCulled = false; root.add(w.points);
+    w.live = [];
+    for (let i = 0; i < K; i++) {
+      const lg = new THREE.BufferGeometry(); lg.setAttribute("position", new THREE.BufferAttribute(new Float32Array(31 * 3), 3));
+      const L = new THREE.Line(lg, new THREE.LineBasicMaterial({color: COL.cand, transparent: true, opacity: 0, blending: THREE.AdditiveBlending}));
+      L.frustumCulled = false; root.add(L); w.live.push(L);
+    }
+  }
+  w.gBase = makeCar(D.egoSize[0], D.egoSize[1], COL.med, COL.pika, true); root.add(w.gBase);
+  w.gOurs = makeCar(D.egoSize[0], D.egoSize[1], COL.ours, COL.pika, true); root.add(w.gOurs);
+  const ringR = Math.hypot(D.egoSize[0], D.egoSize[1]) / 2 + SAFE;
+  const ringGeo = new THREE.RingGeometry(ringR - 0.07, ringR + 0.07, 72); ringGeo.rotateX(-Math.PI / 2);
+  w.rBase = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({color: COL.med, transparent: true, side: THREE.DoubleSide}));
+  w.rOurs = new THREE.Mesh(ringGeo.clone(), new THREE.MeshBasicMaterial({color: COL.ours, transparent: true, side: THREE.DoubleSide}));
+  root.add(w.rBase, w.rOurs);
+  w.baseYaw = headingSeries(w.cands[S.base].pts, 0);
+  w.oursYaw = headingSeries(w.cands[S.ours].pts, 0);
+  w.lBase = label("medoid", "#ff9248", "below"); w.lOurs = label(S.oursName, "#3fe0c5");
+  w.lWarn = label("", "#ff5a5a");
+  w.lPickB = label("medoid · most typical", "#ff9248", "below"); w.lPickO = label(S.oursName + " · lowest risk", "#3fe0c5");
+  {
+    const g = S.gapBase; let k = 0; for (let i = 1; i < 30; i++) if (g[i] < g[k]) k = i;
+    w.tMin = (k + 1) / 10; w.gMin = g[k];
+    const N = 300, cum = [0];
+    for (let i = 1; i <= N; i++) { const tau = 3 * (i - 0.5) / N, z = (tau - w.tMin) / 0.3; cum.push(cum[i - 1] + 1 / (1 - 0.75 * Math.exp(-z * z))); }
+    w.warp = cum.map(c => c / cum[N]);
+    w.hitXY = w.cands[S.base].pts[k + 1];
+    w.flash = new THREE.Sprite(new THREE.SpriteMaterial({map: dotTex, color: COL.risk, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false}));
+    root.add(w.flash);
+  }
+  {
+    const pts = [o, ...S.cands.flat(), ...w.nbrs.map(n => n.P[0])].filter(p => Math.hypot(p[0], p[1]) < 60);
+    const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length, cy = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+    let R = 0; for (const p of pts) R = Math.max(R, Math.hypot(p[0] - cx, p[1] - cy));
+    w.c = [cx, cy]; w.R = clamp(R, 22, 48);
+  }
+  W = w;
+  setTexts();
+}
+
+function setTexts() {
+  const S = W.S, K = S.cands.length, r = W.nRisky, ddpm = S.key === "ddpm";
+  W.say = {
+    scene: ddpm ? ["A real intersection", "Recorded traffic from the INTERACTION dataset. The yellow one is ours: the Pikachu car."]
+                : ["Same moment, faster sampler", "Same trained model. This time with DDIM."],
+    diff: ddpm ? ["Denoising, one hundred steps", cap(words[K]) + " random paths slowly settle into " + words[K] + " possible plans."]
+               : ["Denoising, just ten steps", cap(words[K]) + " plans in ten big steps, then gently smoothed."],
+    fc: ddpm ? ["Where will the others go?", "A GRU model forecasts every car for the next three seconds."]
+             : ["A wider safety margin", "The forecast grows with time, from " + S.radius[0].toFixed(2) + " m now to " +
+                S.radius[29].toFixed(2) + " m three seconds ahead."],
+    score: ["Pick the safest plan", cap(words[r]) + " of " + words[K] + " plans come too close to someone. " +
+            (K - r === 1 ? S.oursName + " finds the one that doesn't." : S.oursName + " takes the lowest-risk one; the medoid just takes the most typical.")],
+    drive: ["Now drive both", "Played against what the other drivers actually did."],
+    res: ddpm ? ["Across " + D.testScenes.toLocaleString() + " test scenes", "Proxy risk with the medoid vs. with SafeDiff. Lower is safer."]
+              : ["Across " + D.testScenes.toLocaleString() + " test scenes", "Now level with the human driver (" + pc(S.Hm.risk) + "), at " +
+                 Math.round(S.ms) + " ms per plan."]
+  };
+}
+
+function sample(P, tau) {
+  const f = clamp(tau, 0, 3) * 10, i = Math.floor(f), u = f - i;
+  const a = P[Math.min(i, NT - 1)], b = P[Math.min(i + 1, NT - 1)];
+  if (!a) return null; if (!b) return a;
+  return [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
+}
+function sampleYaw(Y, tau) { const f = clamp(tau, 0, 3) * 10; return Y[Math.min(Math.floor(f), NT - 1)]; }
+function sampleGap(G, tau) {
+  const f = clamp(tau, 0.1, 3) * 10 - 1, i = Math.floor(f), u = f - i;
+  return lerp(G[Math.min(i, 29)], G[Math.min(i + 1, 29)], u);
+}
+function chapterOf(S, t) { let c = 0; CH.forEach((id, i) => { if (t >= S.TM[id][0]) c = i; }); return c; }
+
+let ms = 0;
+function apply(t) {
+  const S = W.S, w = W, TM = S.TM, ci = chapterOf(S, t), id = CH[ci];
+  const pScene = span(t, 0, 2.6);
+  const pDiff = span(t, TM.denoise[0], TM.denoise[1]);
+  const pSmooth = TM.smooth ? span(t, TM.smooth[0], TM.smooth[1]) : 0;
+  const pFc = span(t, TM.fc[0] + 0.1, TM.fc[0] + 2.4);
+  const s0 = TM.score[0], pScore = span(t, s0 + 0.2, s0 + 1.6), pPick = span(t, s0 + 2.2, s0 + 3.6);
+  const warp = u => { if (u <= 0) return 0; if (u >= 1) return 3; let i = 0; while (w.warp[i + 1] < u) i++;
+    return 3 * (i + (u - w.warp[i]) / (w.warp[i + 1] - w.warp[i])) / 300; };
+  const moving = t >= TM.drive[0];
+  const tau = t >= TM.res[0] ? 3 : (moving ? warp(span(t, TM.drive[0] + 0.3, TM.drive[1] - 0.4)) : 0);
+  const diffEnd = TM.smooth ? TM.smooth[1] : TM.denoise[1];
+
+  for (const m of w.lineMats) m.opacity = smooth(pScene * 1.5);
+  w.egoTrail.reveal(ease(span(t, 0.5, 2.4)));
+  for (const n of w.nbrs) n.trail.reveal(ease(span(t, 0.7, 2.8)));
+  setCarOpacity(w.ego, !moving ? smooth(span(t, 0.2, 1.0)) : 0);
+  w.egoLabel.show = !moving && t > 0.8 && t < TM.score[0];
+  w.egoLabel.op = smooth(span(t, 0.8, 1.4)) * (1 - span(t, TM.score[0] - 0.6, TM.score[0]));
+  w.egoLabel.pos.copy(w.ego.position).setY(2.6);
+
+  w.cands.forEach((c, i) => {
+    c.tube.mesh.visible = t >= diffEnd - 0.1;
+    let op = 0.85, rad = 1;
+    c.mat.color.setHex(COL.cand);
+    if (t >= s0 + 0.2) {
+      c.mat.color.lerp(new THREE.Color(c.risky ? COL.risk : COL.safe), smooth(pScore));
+      if (t >= s0 + 2.2) {
+        const isB = i === S.base, isO = i === S.ours;
+        if (isB) c.mat.color.lerp(new THREE.Color(COL.med), smooth(pPick));
+        if (isO) c.mat.color.lerp(new THREE.Color(COL.ours), smooth(pPick));
+        op = (isB || isO) ? 1 : lerp(0.85, moving ? 0.05 : 0.12, smooth(pPick));
+        rad = (isB || isO) ? lerp(1, 1.7, smooth(pPick)) : 1;
+      }
+    }
+    c.mat.opacity = op * smooth(span(t, diffEnd - 0.1, diffEnd + 0.4));
+    c.tube.setRadius(0.13 * rad);
+  });
+
+  {
+    const K = w.cands.length, vis = t >= TM.diff[0] && t < TM.diff[1];
+    w.points.visible = vis;
+    const fadeIn = span(t, TM.diff[0], TM.diff[0] + 0.6), fadeOut = 1 - span(t, diffEnd - 0.3, diffEnd + 0.5);
+    w.pmat.opacity = vis ? 0.85 * fadeIn * fadeOut : 0;
+    const steps = S.states.length - 1, f = pDiff * steps, si = Math.min(steps - 1, Math.floor(f));
+    const u = S.steps > 20 ? clamp(f - si) : smooth(f - si);
+    const A = S.states[si], B = S.states[Math.min(steps, si + 1)], o = D.egoHist[D.egoHist.length - 1], sm = smooth(pSmooth);
+    for (let i = 0; i < K; i++) {
+      const lp = w.live[i].geometry.attributes.position.array;
+      lp.set([o[0], 0.3, -o[1]], 0);
+      for (let k = 0; k < 30; k++) {
+        let x = lerp(A[i][k][0], B[i][k][0], u), y = lerp(A[i][k][1], B[i][k][1], u);
+        if (pSmooth > 0) { x = lerp(S.states[steps][i][k][0], S.cands[i][k][0], sm); y = lerp(S.states[steps][i][k][1], S.cands[i][k][1], sm); }
+        const j = (i * 30 + k) * 3;
+        w.ppos[j] = x; w.ppos[j + 1] = 0.35 + (1 - pDiff) * 1.4; w.ppos[j + 2] = -y;
+        lp.set([x, 0.3, -y], (k + 1) * 3);
+      }
+      w.live[i].geometry.attributes.position.needsUpdate = true;
+      w.live[i].material.opacity = vis ? Math.pow(pDiff, 2.4) * fadeOut * 0.75 : 0;
+      w.live[i].visible = vis;
+    }
+    w.points.geometry.attributes.position.needsUpdate = true;
+    w.pmat.size = lerp(1.4, 0.55, pDiff);
+  }
+
+  w.nbrs.forEach(n => {
+    const fv = t >= TM.fc[0] + 0.1;
+    n.rib.mesh.visible = n.fline.mesh.visible = fv;
+    n.rib.reveal(ease(pFc)); n.fline.reveal(ease(pFc));
+    n.rib.mat.opacity = moving ? 0.35 : 1;
+    n.fline.mesh.material.opacity = moving ? 0.25 : 0.8;
+  });
+  w.human.material.opacity = t >= s0 + 2.2 && t < TM.drive[0] ? 0.4 * smooth(pPick) : 0;
+
+  w.nbrs.forEach(n => {
+    const p = sample(n.P, tau);
+    setCarOpacity(n.car, p ? 1 : 0);
+    if (p) { n.car.position.copy(V(p[0], p[1])); n.car.rotation.y = sampleYaw(n.yaws, tau); }
+    if (n.wl) { n.wl.mesh.visible = moving; n.wl.revealTime(tau); }
+  });
+  for (const [car, ring, cand, yaws, gaps, lab] of [[w.gBase, w.rBase, w.cands[S.base], w.baseYaw, S.gapBase, w.lBase],
+                                                     [w.gOurs, w.rOurs, w.cands[S.ours], w.oursYaw, S.gapOurs, w.lOurs]]) {
+    setCarOpacity(car, moving ? 1 : 0);
+    ring.visible = lab.show = moving;
+    if (!moving) continue;
+    const p = sample(cand.pts, tau);
+    car.position.copy(V(p[0], p[1])); car.rotation.y = sampleYaw(yaws, tau);
+    ring.position.copy(V(p[0], p[1], 0.05));
+    const g = sampleGap(gaps, tau), bad = g < SAFE && tau > 0.05 && t < TM.res[0];
+    ring.material.color.setHex(bad ? COL.risk : (car === w.gBase ? COL.med : COL.ours));
+    ring.material.opacity = bad ? 0.9 : 0.45;
+    lab.pos.copy(car.position).setY(car === w.gBase ? 0 : 2.6);
+    lab.op = 1;
+    if (car === w.gBase) {
+      w.lWarn.show = bad; w.lWarn.op = 1; w.lWarn.pos.copy(car.position).setY(4.6);
+      w.lWarn.el.innerHTML = "<i style='background:#ff5a5a'></i>near-miss · " + g.toFixed(2) + " m";
+    }
+  }
+  if (!moving || t >= TM.res[0]) w.lWarn.show = false;
+  {
+    const near = moving && t < TM.res[0] && w.gMin < SAFE && Math.abs(tau - w.tMin) < 0.3;
+    w.flash.visible = near;
+    if (near) { const k = 1 - Math.abs(tau - w.tMin) / 0.3; w.flash.scale.set(10 * k, 10 * k, 1);
+      w.flash.material.opacity = 0.7 * k; w.flash.position.copy(V(w.hitXY[0], w.hitXY[1], 1)); }
+  }
+  const showPick = id === "score" && t >= s0 + 2.5;
+  for (const [L, c] of [[w.lPickB, w.cands[S.base]], [w.lPickO, w.cands[S.ours]]]) {
+    L.show = showPick; L.op = smooth(span(t, s0 + 2.5, s0 + 3.1)) * (1 - span(t, TM.score[1] - 0.4, TM.score[1]));
+    const e = c.pts[c.pts.length - 1]; L.pos.copy(V(e[0], e[1], 1.2));
+  }
+  cameraAt(t);
+  updateBars(t, ci, tau);
+}
+
+const _p = new THREE.Vector3(), _q = new THREE.Vector3();
+function camKey(name) {
+  const [cx, cy] = W.c, R = W.R, c = V(cx, cy);
+  switch (name) {
+    case "top":   return [c.clone().add(new THREE.Vector3(-0.2 * R, 2.5 * R, 0.6 * R)), c.clone()];
+    case "chase": return [c.clone().add(new THREE.Vector3(-1.2 * R, 0.8 * R, 0.8 * R)), c.clone()];
+    case "close": return [c.clone().add(new THREE.Vector3(-0.95 * R, 0.78 * R, 1.0 * R)), c.clone()];
+    case "wide":  return [c.clone().add(new THREE.Vector3(-0.4 * R, 1.45 * R, 1.4 * R)), c.clone()];
+    case "side":  return [c.clone().add(new THREE.Vector3(0.55 * R, 1.0 * R, 1.45 * R)), c.clone()];
+    case "drive": return [c.clone().add(new THREE.Vector3(-1.1 * R, 0.85 * R, -1.0 * R)), c.clone()];
+    case "over":  return [c.clone().add(new THREE.Vector3(-0.6 * R, 2.3 * R, 0.5 * R)), c.clone()];
+  }
+}
+function cameraAt(t) {
+  const TM = W.S.TM;
+  const CAM = [[0, "top"], [TM.scene[1], "chase"], [TM.diff[0] + 2, "close"], [TM.diff[1] - 0.5, "close"],
+               [TM.fc[0] + 2, "wide"], [TM.score[0] + 0.5, "wide"], [TM.score[1] - 0.6, "side"], [TM.drive[0] + 1.2, "drive"],
+               [TM.drive[1], "drive"], [TM.res[1], "over"]];
+  let k = 0; while (k < CAM.length - 1 && t >= CAM[k + 1][0]) k++;
+  const a = CAM[k], b = CAM[Math.min(k + 1, CAM.length - 1)];
+  const u = a === b ? 0 : ease((t - a[0]) / (b[0] - a[0]));
+  const [pa, qa] = camKey(a[1]), [pb, qb] = camKey(b[1]);
+  _p.lerpVectors(pa, pb, u); _q.lerpVectors(qa, qb, u);
+  const d = Math.sin(t * 0.2) * 0.05 * W.R; _p.x += d; _p.z += d * 0.5;
+  camera.position.copy(_p); camera.lookAt(_q);
+}
+
+let lastKey = "";
+function updateBars(t, ci, tau) {
+  const S = W.S, id = CH[ci], TM = S.TM;
+  const key = S.key + ci;
+  if (key !== lastKey) {
+    lastKey = key;
+    $("tl").innerHTML = "<b>Part " + S.no + "</b> &nbsp;·&nbsp; " + S.name + (S.key === "ddpm" ? " &nbsp;·&nbsp; our main run" : " &nbsp;·&nbsp; extended study");
+    $("tr").textContent = loc + " · real test scene #" + D.index;
+    $("ttl").textContent = W.say[id][0];
+    $("txt").textContent = W.say[id][1];
+  }
+  const a = smooth(span(t, TM[id][0], TM[id][0] + 0.5));
+  $("ttl").style.opacity = $("txt").style.opacity = a;
+  let side = "";
+  if (id === "diff") {
+    const steps = S.states.length - 1, s = Math.min(steps, Math.floor(pDiffOf(S, t) * steps));
+    side = "<div class='kick'>step</div><div class='v'>" + s + " <span>/ " + steps + "</span></div>";
+  } else if (id === "drive") {
+    const gb = sampleGap(S.gapBase, tau), go = sampleGap(S.gapOurs, tau);
+    const f = g => g > 50 ? "> 50" : g.toFixed(2);
+    side = "<div class='kick'>gap to the nearest car</div><div class='v'><span style='color:#ff9248;font-size:20px'>medoid</span> " +
+      "<b style='color:" + (gb < SAFE ? "#ff5a5a" : "#f2f4f7") + "'>" + f(gb) + "</b> &nbsp; <span style='color:#3fe0c5;font-size:20px'>" +
+      S.oursName + "</span> " + f(go) + " <span>m</span></div>";
+  } else if (id === "res") {
+    const k = smooth(span(t, TM.res[0] + 0.3, TM.res[0] + 1.3));
+    const v = lerp(S.R.risk, S.O.risk, k);
+    side = "<div class='kick'>proxy risk · medoid → " + S.oursName + "</div><div class='v' style='font-size:34px'>" +
+      "<span style='color:#ff9248;font-size:34px;font-weight:600'>" + pc(S.R.risk) + "</span> → <span style='color:#3fe0c5;font-size:34px;font-weight:600'>" +
+      pc(v) + "</span></div>";
+  }
+  $("side").innerHTML = side;
+}
+function pDiffOf(S, t) { return span(t, S.TM.denoise[0], S.TM.denoise[1]); }
+
+const CARDS = {
+  intro: () => "<div class='kick'>SafeDiff &nbsp;·&nbsp; CSE425</div><h1>The <span class='y'>Pikachu car</span><br>picks a safe path</h1>" +
+    "<p>Two ways to plan the same three seconds: DDPM, then DDIM.</p>",
+  between: () => "<div class='kick'>Part 2</div><h1>Ten steps instead of a hundred</h1><p>DDIM · sixteen plans · a conformal safety margin</p>",
+  outro: () => {
+    const A = PARTS[0], B = PARTS[1];
+    return "<div class='kick'>All " + D.testScenes.toLocaleString() + " test scenes · 3 seeds</div><h1>DDPM vs DDIM</h1>" +
+      "<div class='grid'><div class='h'></div><div class='h'>DDPM · main run</div><div class='h'>DDIM · extended</div>" +
+      "<div class='k'>Denoising steps</div><div>100</div><div>10</div>" +
+      "<div class='k'>Time per plan</div><div>" + Math.round(A.ms) + " ms</div><div>" + Math.round(B.ms) + " ms</div>" +
+      "<div class='k'>Proxy risk</div><div>" + pc(A.R.risk) + " → <b style='color:#3fe0c5'>" + pc(A.O.risk) + "</b></div><div>" +
+      pc(B.R.risk) + " → <b style='color:#3fe0c5'>" + pc(B.O.risk) + "</b></div></div>" +
+      "<div class='end'><b>DDIM + SafeDiff-CP</b> is as safe as a human driver (" + pc(B.Hm.risk) + "), " + (A.ms / B.ms).toFixed(1) + "× faster.</div>" +
+      "<div class='fn'>Proxy risk: share of scenes where the plan comes within 1 m of a recorded car. The scene above was chosen to show the difference.</div>";
+  }
+};
+let cardNow = "";
+function showCard(name, op) {
+  if (name !== cardNow) { cardNow = name; $("cardIn").innerHTML = name ? CARDS[name]() : ""; }
+  $("card").style.opacity = op;
+  $("cardIn").style.transform = "translateY(" + ((1 - op) * 10).toFixed(1) + "px)";
+}
+
+let partNow = -1;
+function usePart(i) { if (i !== partNow) { partNow = i; lastKey = ""; buildWorld(PARTS[i]); } }
+function renderAt(g) {
+  ms = g * 1000; vigPass.uniforms.seed.value = Math.floor(g * 24) % 97;
+  let card = "", op = 0, part, local;
+  if (g < G1) { part = 0; local = 0; card = "intro"; op = Math.min(span(g, 0, 0.6), 1 - span(g, G1 - 0.7, G1)); }
+  else if (g < G2 - BETWEEN) { part = 0; local = g - G1; }
+  else if (g < G2) {
+    const u = g - (G2 - BETWEEN);
+    part = u < BETWEEN / 2 ? 0 : 1; local = part === 0 ? PARTS[0].TM.res[1] : 0;
+    card = "between"; op = Math.min(span(u, 0, 0.6), 1 - span(u, BETWEEN - 0.6, BETWEEN));
+  } else if (g < G3) { part = 1; local = g - G2; }
+  else { part = 1; local = PARTS[1].TM.res[1]; card = "outro"; op = span(g, G3, G3 + 0.8); }
+  usePart(part);
+  apply(local);
+  showCard(card, op);
+  composer.render();
+  placeLabels();
+  return TEND;
+}
+window.__render = renderAt;
+window.__duration = TEND;
+if (Q.has("t")) renderAt(+Q.get("t"));
+</script>
+</body>
+</html>
