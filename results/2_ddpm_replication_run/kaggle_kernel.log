@@ -1,0 +1,132 @@
+[{"stream_name":"stderr","time":8.140333023,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.140384276,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.140388934,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.140391707,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.758592377,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.758624187,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.758629097,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.758632919,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.434642714,"data":"code: /kaggle/working/safediff | raw-data override: auto (/kaggle/input)\n"}
+,{"stream_name":"stdout","time":21.216230917,"data":"torch 2.11.0+cu130 | CUDA available: True\n"}
+,{"stream_name":"stdout","time":21.2162737,"data":"  GPU 0: Tesla T4\n"}
+,{"stream_name":"stdout","time":21.216279215,"data":"  GPU 1: Tesla T4\n"}
+,{"stream_name":"stdout","time":21.246077151,"data":"$ /usr/bin/python3 -m pytest -q tests\n"}
+,{"stream_name":"stdout","time":38.81227474,"data":"....................                                                     [100%]\n"}
+,{"stream_name":"stdout","time":38.813183636,"data":"20 passed in 15.31s\n"}
+,{"stream_name":"stdout","time":42.082396598,"data":"[-m finished in 0.3 min]\n"}
+,{"stream_name":"stdout","time":42.082436804,"data":"\n"}
+,{"stream_name":"stdout","time":42.101142632,"data":"$ /usr/bin/python3 scripts/prepare_data.py\n"}
+,{"stream_name":"stdout","time":44.490183623,"data":"[22:10:26] Preprocessing /kaggle/input -\u003e /kaggle/working/data/processed/interaction\n"}
+,{"stream_name":"stdout","time":44.506418147,"data":"[22:10:26] Found 207 recordings in 12 locations\n"}
+,{"stream_name":"stdout","time":81.968866284,"data":"[22:11:04]   DR_CHN_Merging_ZS          available= 107365\n"}
+,{"stream_name":"stdout","time":82.33340777,"data":"[22:11:04]   DR_CHN_Roundabout_LN       available=   2015\n"}
+,{"stream_name":"stdout","time":83.097633744,"data":"[22:11:05]   DR_DEU_Merging_MT          available=   3810\n"}
+,{"stream_name":"stdout","time":83.990660888,"data":"[22:11:06]   DR_DEU_Roundabout_OF       available=   4619\n"}
+,{"stream_name":"stdout","time":85.16076374,"data":"[22:11:07]   DR_USA_Intersection_EP0    available=   6638\n"}
+,{"stream_name":"stdout","time":86.521115691,"data":"[22:11:08]   DR_USA_Intersection_EP1    available=   7845\n"}
+,{"stream_name":"stdout","time":90.643334136,"data":"[22:11:12]   DR_USA_Intersection_GL     available=  60548\n"}
+,{"stream_name":"stdout","time":92.970780607,"data":"[22:11:15]   DR_USA_Intersection_MA     available=  23749\n"}
+,{"stream_name":"stdout","time":94.496444635,"data":"[22:11:16]   DR_USA_Roundabout_EP       available=   8849\n"}
+,{"stream_name":"stdout","time":97.902470408,"data":"[22:11:20]   DR_USA_Roundabout_FT       available=  49783\n"}
+,{"stream_name":"stdout","time":99.753935423,"data":"[22:11:22]   DR_USA_Roundabout_SR       available=  13541\n"}
+,{"stream_name":"stdout","time":100.996604057,"data":"[22:11:23]   TC_BGR_Intersection_VA     available=   5722\n"}
+,{"stream_name":"stdout","time":133.824377335,"data":"[22:11:56] Windows per split: train=63106, val=12258, test=14136\n"}
+,{"stream_name":"stdout","time":133.825481337,"data":"[22:11:56]   DR_CHN_Merging_ZS          train=  7066 val=  1416 test=  1518  recordings 7/2/2\n"}
+,{"stream_name":"stdout","time":133.826465344,"data":"[22:11:56]   DR_CHN_Roundabout_LN       train=  1267 val=   354 test=   394  recordings 3/1/1\n"}
+,{"stream_name":"stdout","time":133.827634254,"data":"[22:11:56]   DR_DEU_Merging_MT          train=  2991 val=   176 test=   643  recordings 11/2/2\n"}
+,{"stream_name":"stdout","time":133.828579673,"data":"[22:11:56]   DR_DEU_Roundabout_OF       train=  3234 val=   613 test=   772  recordings 8/2/2\n"}
+,{"stream_name":"stdout","time":133.829488301,"data":"[22:11:56]   DR_USA_Intersection_EP0    train=  5022 val=   855 test=   761  recordings 6/1/1\n"}
+,{"stream_name":"stdout","time":133.830339092,"data":"[22:11:56]   DR_USA_Intersection_EP1    train=  5348 val=  1050 test=  1447  recordings 4/1/1\n"}
+,{"stream_name":"stdout","time":133.831875947,"data":"[22:11:56]   DR_USA_Intersection_GL     train=  7205 val=  1359 test=  1437  recordings 42/9/9\n"}
+,{"stream_name":"stdout","time":133.832604633,"data":"[22:11:56]   DR_USA_Intersection_MA     train=  7996 val=  1069 test=   936  recordings 16/3/3\n"}
+,{"stream_name":"stdout","time":133.833386959,"data":"[22:11:56]   DR_USA_Roundabout_EP       train=  6764 val=   945 test=  1140  recordings 6/1/1\n"}
+,{"stream_name":"stdout","time":133.834185192,"data":"[22:11:56]   DR_USA_Roundabout_FT       train=  6973 val=  1619 test=  1408  recordings 32/7/7\n"}
+,{"stream_name":"stdout","time":133.834940754,"data":"[22:11:56]   DR_USA_Roundabout_SR       train=  6273 val=  1519 test=  2208  recordings 6/2/2\n"}
+,{"stream_name":"stdout","time":133.835716441,"data":"[22:11:56]   TC_BGR_Intersection_VA     train=  2967 val=  1283 test=  1472  recordings 2/1/1\n"}
+,{"stream_name":"stdout","time":133.836415908,"data":"[22:11:56]   train: recorded-ego overlap rate=0.0010 gap\u003c1m=0.0497 mean neighbours=6.46 velocity check median=0.039 m/s\n"}
+,{"stream_name":"stdout","time":133.837136901,"data":"[22:11:56]   val: recorded-ego overlap rate=0.0020 gap\u003c1m=0.0637 mean neighbours=6.22 velocity check median=0.042 m/s\n"}
+,{"stream_name":"stdout","time":133.837955405,"data":"[22:11:56]   test: recorded-ego overlap rate=0.0004 gap\u003c1m=0.0615 mean neighbours=6.29 velocity check median=0.043 m/s\n"}
+,{"stream_name":"stdout","time":133.838788383,"data":"[22:11:56] Stats: {'pos_std': 16.270843505859375, 'vel_std': 3.4128570556640625, 'jerk_ref': 4.099619388580322, 'progress_ref': 9.646651268005371, 'num_train_windows': 63106}\n"}
+,{"stream_name":"stdout","time":133.839577407,"data":"[22:11:56] Data checks passed.\n"}
+,{"stream_name":"stdout","time":134.437931046,"data":"[scripts/prepare_data.py finished in 1.5 min]\n"}
+,{"stream_name":"stdout","time":134.437973274,"data":"\n"}
+,{"stream_name":"stdout","time":134.498471995,"data":"$ /usr/bin/python3 scripts/train_all.py --seeds 0 1 2 --epochs 2 --jobs_per_gpu 3 --set paths.output_dir=/kaggle/working/probe\n"}
+,{"stream_name":"stdout","time":136.190742448,"data":"[22:11:58] started train_diffusion_seed0 on GPU 0\n"}
+,{"stream_name":"stdout","time":136.193746026,"data":"[22:11:58] started train_diffusion_seed1 on GPU 1\n"}
+,{"stream_name":"stdout","time":136.19524312,"data":"[22:11:58] started train_diffusion_seed2 on GPU 0\n"}
+,{"stream_name":"stdout","time":136.197644201,"data":"[22:11:58] started train_gru_seed0 on GPU 1\n"}
+,{"stream_name":"stdout","time":136.200655284,"data":"[22:11:58] started train_gru_seed1 on GPU 0\n"}
+,{"stream_name":"stdout","time":136.201768795,"data":"[22:11:58] started train_gru_seed2 on GPU 1\n"}
+,{"stream_name":"stdout","time":216.220016515,"data":"[22:13:18] finished: train_gru_seed1 [1m20s elapsed]\n"}
+,{"stream_name":"stdout","time":221.207728902,"data":"[22:13:23] finished: train_gru_seed0 [1m25s elapsed]\n"}
+,{"stream_name":"stdout","time":221.21006581,"data":"[22:13:23] finished: train_gru_seed2 [1m25s elapsed]\n"}
+,{"stream_name":"stdout","time":301.227211061,"data":"[22:14:43] finished: train_diffusion_seed1 [2m45s elapsed]\n"}
+,{"stream_name":"stdout","time":381.223366781,"data":"[22:16:03] finished: train_diffusion_seed0 [4m05s elapsed]\n"}
+,{"stream_name":"stdout","time":381.224813058,"data":"[22:16:03] finished: train_diffusion_seed2 [4m05s elapsed]\n"}
+,{"stream_name":"stdout","time":381.60069086,"data":"[scripts/train_all.py finished in 4.1 min]\n"}
+,{"stream_name":"stdout","time":381.600735632,"data":"\n"}
+,{"stream_name":"stdout","time":381.639266004,"data":"diffusion:   34.6 s/epoch,  155.6 s/validation -\u003e 200 epochs (configured 200, budget allows 472)\n"}
+,{"stream_name":"stdout","time":381.639298421,"data":"gru      :   29.3 s/epoch,    2.3 s/validation -\u003e 60 epochs (configured 60, budget allows 749)\n"}
+,{"stream_name":"stdout","time":381.639303201,"data":"training budget: 7.31 h, deadline in 7.40 h\n"}
+,{"stream_name":"stdout","time":381.662109314,"data":"$ /usr/bin/python3 scripts/train_all.py --seeds 0 1 2 --jobs_per_gpu 3 --set diffusion.epochs=200 gru.epochs=60 --deadline 1798177192.2207954\n"}
+,{"stream_name":"stdout","time":383.444771525,"data":"[22:16:05] started train_diffusion_seed0 on GPU 0\n"}
+,{"stream_name":"stdout","time":383.446284019,"data":"[22:16:05] started train_diffusion_seed1 on GPU 1\n"}
+,{"stream_name":"stdout","time":383.448461608,"data":"[22:16:05] started train_diffusion_seed2 on GPU 0\n"}
+,{"stream_name":"stdout","time":383.451691497,"data":"[22:16:05] started train_gru_seed0 on GPU 1\n"}
+,{"stream_name":"stdout","time":383.454259806,"data":"[22:16:05] started train_gru_seed1 on GPU 0\n"}
+,{"stream_name":"stdout","time":383.457816746,"data":"[22:16:05] started train_gru_seed2 on GPU 1\n"}
+,{"stream_name":"stdout","time":2478.552794274,"data":"[22:51:00] finished: train_gru_seed0 [34m55s elapsed]\n"}
+,{"stream_name":"stdout","time":2478.552843889,"data":"[22:51:00] finished: train_gru_seed1 [34m55s elapsed]\n"}
+,{"stream_name":"stdout","time":2478.553175489,"data":"[22:51:00] finished: train_gru_seed2 [34m55s elapsed]\n"}
+,{"stream_name":"stdout","time":5673.67359594,"data":"[23:44:15] finished: train_diffusion_seed1 [1h28m10s elapsed]\n"}
+,{"stream_name":"stdout","time":8523.755608052,"data":"[00:31:46] finished: train_diffusion_seed0 [2h15m40s elapsed]\n"}
+,{"stream_name":"stdout","time":8523.757163986,"data":"[00:31:46] finished: train_diffusion_seed2 [2h15m40s elapsed]\n"}
+,{"stream_name":"stdout","time":8524.125351457,"data":"[scripts/train_all.py finished in 135.7 min]\n"}
+,{"stream_name":"stdout","time":8524.125381731,"data":"\n"}
+,{"stream_name":"stdout","time":8524.127311687,"data":"diffusion_seed0: best 0.1943 at epoch 200/200, 82 min\n"}
+,{"stream_name":"stdout","time":8524.127333028,"data":"diffusion_seed1: best 0.1997 at epoch 200/200, 57 min\n"}
+,{"stream_name":"stdout","time":8524.127338883,"data":"diffusion_seed2: best 0.1972 at epoch 200/200, 82 min\n"}
+,{"stream_name":"stdout","time":8524.127344044,"data":"gru_seed0: best 0.3372 at epoch 60/60, 32 min\n"}
+,{"stream_name":"stdout","time":8524.127349092,"data":"gru_seed1: best 0.3373 at epoch 58/60, 32 min\n"}
+,{"stream_name":"stdout","time":8524.127353374,"data":"gru_seed2: best 0.3357 at epoch 60/60, 32 min\n"}
+,{"stream_name":"stdout","time":8524.267621588,"data":"[00:31:46] started cache_seed0 on GPU 0\n"}
+,{"stream_name":"stdout","time":8524.269915647,"data":"[00:31:46] started cache_seed1 on GPU 1\n"}
+,{"stream_name":"stdout","time":8524.271167269,"data":"[00:31:46] started cache_seed2 on GPU 0\n"}
+,{"stream_name":"stdout","time":9814.324462303,"data":"[00:53:16] finished: cache_seed1 [21m30s elapsed]\n"}
+,{"stream_name":"stdout","time":11369.364675829,"data":"[01:19:11] finished: cache_seed2 [47m25s elapsed]\n"}
+,{"stream_name":"stdout","time":11374.36152741,"data":"[01:19:16] finished: cache_seed0 [47m30s elapsed]\n"}
+,{"stream_name":"stdout","time":11374.362528182,"data":"caching finished in 47.5 min\n"}
+,{"stream_name":"stdout","time":11374.386782653,"data":"$ /usr/bin/python3 scripts/evaluate.py --seeds 0 1 2\n"}
+,{"stream_name":"stdout","time":11388.526008461,"data":"[01:19:30] seed 0: scored val (12258) and test (14136) pools\n"}
+,{"stream_name":"stdout","time":11415.45889012,"data":"[01:19:57] seed 0 proxy-risk: medoid=7.76%, geometric_cv=7.21%, cost_cv=6.88%, safediff=6.30%\n"}
+,{"stream_name":"stdout","time":11424.57792318,"data":"[01:20:06] seed 1: scored val (12258) and test (14136) pools\n"}
+,{"stream_name":"stdout","time":11450.606093142,"data":"[01:20:32] seed 1 proxy-risk: medoid=7.77%, geometric_cv=6.99%, cost_cv=7.02%, safediff=6.43%\n"}
+,{"stream_name":"stdout","time":11459.805915696,"data":"[01:20:42] seed 2: scored val (12258) and test (14136) pools\n"}
+,{"stream_name":"stdout","time":11486.208594533,"data":"[01:21:08] seed 2 proxy-risk: medoid=7.70%, geometric_cv=7.22%, cost_cv=7.09%, safediff=6.23%\n"}
+,{"stream_name":"stdout","time":11629.517806039,"data":"[01:23:31] Latency (median ms): diffusion_sampling_k8=679.5, gru_forecast=6.0, safediff_scoring=4.3, geometric_filter=4.5, medoid=0.1, safediff_end_to_end=689.9\n"}
+,{"stream_name":"stdout","time":11636.150451546,"data":"[01:23:38] Wrote /kaggle/working/outputs/RESULTS.md\n"}
+,{"stream_name":"stdout","time":11637.078606043,"data":"[scripts/evaluate.py finished in 4.4 min]\n"}
+,{"stream_name":"stdout","time":11637.078646715,"data":"\n"}
+,{"stream_name":"stdout","time":11637.104950422,"data":"$ /usr/bin/python3 scripts/make_demo_gif.py --seed 0\n"}
+,{"stream_name":"stdout","time":11670.410317928,"data":"[01:24:12] Scene 11867 (DR_USA_Roundabout_SR): regenerated vs cached candidates max |diff| = 0.00e+00 m\n"}
+,{"stream_name":"stdout","time":11678.683695976,"data":"[01:24:20] Wrote /kaggle/working/outputs/safediff_how_it_works.gif (36 frames, 0.7 MB)\n"}
+,{"stream_name":"stdout","time":11679.537601392,"data":"[scripts/make_demo_gif.py finished in 0.7 min]\n"}
+,{"stream_name":"stdout","time":11679.537636356,"data":"\n"}
+,{"stream_name":"stdout","time":11693.847333971,"data":"/kaggle/working/safediff_outputs.zip (379.4 MB)\n"}
+,{"stream_name":"stderr","time":11697.279233778,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":11697.279269244,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":11697.471382108,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":11697.471409595,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":11698.300046318,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":11698.478552881,"data":"[NbConvertApp] Writing 4941177 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":11701.149007408,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":11701.842444164,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":11701.842495853,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":11701.842825608,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":11701.843353937,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":11701.843868885,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":11701.844082501,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":11701.844299855,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":11701.844515458,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":11701.845003697,"data":"[NbConvertApp] Writing 348531 bytes to __results__.html\n"}
+]

@@ -1,0 +1,29 @@
+{
+  "diffusion_sampling_k8": {
+    "median_ms": 641.6135775016301,
+    "p95_ms": 672.6385957001185
+  },
+  "gru_forecast": {
+    "median_ms": 5.929602499236353,
+    "p95_ms": 6.671983900560007
+  },
+  "safediff_scoring": {
+    "median_ms": 4.089443000339088,
+    "p95_ms": 4.521729750013037
+  },
+  "geometric_filter": {
+    "median_ms": 4.235698501361185,
+    "p95_ms": 4.63085460178263
+  },
+  "medoid": {
+    "median_ms": 0.12089599840692244,
+    "p95_ms": 0.156230549691827
+  },
+  "safediff_end_to_end": {
+    "median_ms": 651.7190460017446,
+    "p95_ms": 682.8174948013839
+  },
+  "scenes": 200,
+  "device": "Tesla T4",
+  "peak_inference_memory_mb": 43.4033203125
+}

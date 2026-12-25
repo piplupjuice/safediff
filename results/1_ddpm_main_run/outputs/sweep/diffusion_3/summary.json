@@ -1,0 +1,8 @@
+{
+  "best_epoch": 60,
+  "best_score": 0.2734929323196411,
+  "epochs": 60,
+  "train_seconds": 4745.9,
+  "parameters": 17843138,
+  "peak_gpu_memory_mb": 1948.81689453125
+}

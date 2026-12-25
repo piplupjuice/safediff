@@ -1,0 +1,56 @@
+{
+  "0": {
+    "geometric_cv": {
+      "d_min_m": 2.0,
+      "ttc_s": 3.0
+    },
+    "cost_cv": {
+      "lambda_R": 0.5,
+      "lambda_S": 0.0,
+      "lambda_P": 0.0,
+      "risk_margin_m": 3.0
+    },
+    "safediff": {
+      "lambda_R": 0.5,
+      "lambda_S": 0.0,
+      "lambda_P": 0.0,
+      "risk_margin_m": 3.0
+    }
+  },
+  "1": {
+    "geometric_cv": {
+      "d_min_m": 2.0,
+      "ttc_s": 3.0
+    },
+    "cost_cv": {
+      "lambda_R": 0.5,
+      "lambda_S": 0.0,
+      "lambda_P": 0.0,
+      "risk_margin_m": 3.0
+    },
+    "safediff": {
+      "lambda_R": 0.5,
+      "lambda_S": 0.0,
+      "lambda_P": 0.0,
+      "risk_margin_m": 3.0
+    }
+  },
+  "2": {
+    "geometric_cv": {
+      "d_min_m": 2.0,
+      "ttc_s": 3.0
+    },
+    "cost_cv": {
+      "lambda_R": 0.5,
+      "lambda_S": 0.0,
+      "lambda_P": 0.0,
+      "risk_margin_m": 3.0
+    },
+    "safediff": {
+      "lambda_R": 0.5,
+      "lambda_S": 0.0,
+      "lambda_P": 0.0,
+      "risk_margin_m": 3.0
+    }
+  }
+}

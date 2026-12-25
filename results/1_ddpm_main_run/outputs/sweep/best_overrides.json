@@ -1,0 +1,10 @@
+{
+  "diffusion.down_dims": [
+    64,
+    128,
+    256
+  ],
+  "diffusion.lr": 0.001,
+  "gru.hidden_dim": 256,
+  "gru.lr": 0.001
+}

@@ -1,0 +1,216 @@
+{
+  "recordings_per_split": {
+    "train": 143,
+    "val": 32,
+    "test": 32
+  },
+  "train": {
+    "windows": 63106,
+    "moving_share": 0.9090894685132951,
+    "mean_neighbours": 6.456454219884004,
+    "neighbour_count_histogram": [
+      412,
+      1362,
+      2429,
+      3607,
+      4575,
+      5438,
+      5767,
+      5820,
+      33696
+    ],
+    "velocity_vs_position_median_error_mps": 0.03902920335531235,
+    "velocity_vs_position_p99_error_mps": 0.5461692214012146,
+    "recorded_ego_overlap_rate": 0.0010068465565847766,
+    "recorded_ego_gap_below_1m_rate": 0.049738219895287955,
+    "recorded_ego_median_min_gap_m": 3.0078325271606445
+  },
+  "val": {
+    "windows": 12258,
+    "moving_share": 0.8954968184043074,
+    "mean_neighbours": 6.215043237069668,
+    "neighbour_count_histogram": [
+      98,
+      401,
+      591,
+      856,
+      981,
+      1057,
+      1133,
+      1102,
+      6039
+    ],
+    "velocity_vs_position_median_error_mps": 0.042145729064941406,
+    "velocity_vs_position_p99_error_mps": 0.5531370043754578,
+    "recorded_ego_overlap_rate": 0.0020161290322580645,
+    "recorded_ego_gap_below_1m_rate": 0.06370967741935483,
+    "recorded_ego_median_min_gap_m": 3.1905813217163086
+  },
+  "test": {
+    "windows": 14136,
+    "moving_share": 0.9104414261460102,
+    "mean_neighbours": 6.287068477645727,
+    "neighbour_count_histogram": [
+      106,
+      340,
+      563,
+      881,
+      1213,
+      1378,
+      1416,
+      1385,
+      6854
+    ],
+    "velocity_vs_position_median_error_mps": 0.04254665970802307,
+    "velocity_vs_position_p99_error_mps": 0.5313699841499329,
+    "recorded_ego_overlap_rate": 0.0004032258064516129,
+    "recorded_ego_gap_below_1m_rate": 0.06149193548387097,
+    "recorded_ego_median_min_gap_m": 3.3029704093933105
+  },
+  "summary": {
+    "per_location": [
+      {
+        "location": "DR_CHN_Merging_ZS",
+        "windows_available": 107365,
+        "train_windows": 7066,
+        "train_recordings": 7,
+        "val_windows": 1416,
+        "val_recordings": 2,
+        "test_windows": 1518,
+        "test_recordings": 2
+      },
+      {
+        "location": "DR_CHN_Roundabout_LN",
+        "windows_available": 2015,
+        "train_windows": 1267,
+        "train_recordings": 3,
+        "val_windows": 354,
+        "val_recordings": 1,
+        "test_windows": 394,
+        "test_recordings": 1
+      },
+      {
+        "location": "DR_DEU_Merging_MT",
+        "windows_available": 3810,
+        "train_windows": 2991,
+        "train_recordings": 11,
+        "val_windows": 176,
+        "val_recordings": 2,
+        "test_windows": 643,
+        "test_recordings": 2
+      },
+      {
+        "location": "DR_DEU_Roundabout_OF",
+        "windows_available": 4619,
+        "train_windows": 3234,
+        "train_recordings": 8,
+        "val_windows": 613,
+        "val_recordings": 2,
+        "test_windows": 772,
+        "test_recordings": 2
+      },
+      {
+        "location": "DR_USA_Intersection_EP0",
+        "windows_available": 6638,
+        "train_windows": 5022,
+        "train_recordings": 6,
+        "val_windows": 855,
+        "val_recordings": 1,
+        "test_windows": 761,
+        "test_recordings": 1
+      },
+      {
+        "location": "DR_USA_Intersection_EP1",
+        "windows_available": 7845,
+        "train_windows": 5348,
+        "train_recordings": 4,
+        "val_windows": 1050,
+        "val_recordings": 1,
+        "test_windows": 1447,
+        "test_recordings": 1
+      },
+      {
+        "location": "DR_USA_Intersection_GL",
+        "windows_available": 60548,
+        "train_windows": 7205,
+        "train_recordings": 42,
+        "val_windows": 1359,
+        "val_recordings": 9,
+        "test_windows": 1437,
+        "test_recordings": 9
+      },
+      {
+        "location": "DR_USA_Intersection_MA",
+        "windows_available": 23749,
+        "train_windows": 7996,
+        "train_recordings": 16,
+        "val_windows": 1069,
+        "val_recordings": 3,
+        "test_windows": 936,
+        "test_recordings": 3
+      },
+      {
+        "location": "DR_USA_Roundabout_EP",
+        "windows_available": 8849,
+        "train_windows": 6764,
+        "train_recordings": 6,
+        "val_windows": 945,
+        "val_recordings": 1,
+        "test_windows": 1140,
+        "test_recordings": 1
+      },
+      {
+        "location": "DR_USA_Roundabout_FT",
+        "windows_available": 49783,
+        "train_windows": 6973,
+        "train_recordings": 32,
+        "val_windows": 1619,
+        "val_recordings": 7,
+        "test_windows": 1408,
+        "test_recordings": 7
+      },
+      {
+        "location": "DR_USA_Roundabout_SR",
+        "windows_available": 13541,
+        "train_windows": 6273,
+        "train_recordings": 6,
+        "val_windows": 1519,
+        "val_recordings": 2,
+        "test_windows": 2208,
+        "test_recordings": 2
+      },
+      {
+        "location": "TC_BGR_Intersection_VA",
+        "windows_available": 5722,
+        "train_windows": 2967,
+        "train_recordings": 2,
+        "val_windows": 1283,
+        "val_recordings": 1,
+        "test_windows": 1472,
+        "test_recordings": 1
+      }
+    ],
+    "windows": {
+      "train": 63106,
+      "val": 12258,
+      "test": 14136
+    },
+    "mean_neighbours": {
+      "train": 6.456454219884004,
+      "val": 6.215043237069668,
+      "test": 6.287068477645727
+    },
+    "moving_share": {
+      "train": 0.9090894685132951,
+      "val": 0.8954968184043074,
+      "test": 0.9104414261460102
+    }
+  },
+  "stats": {
+    "pos_std": 16.270843505859375,
+    "vel_std": 3.4128570556640625,
+    "jerk_ref": 4.099619388580322,
+    "progress_ref": 9.646651268005371,
+    "num_train_windows": 63106
+  }
+}

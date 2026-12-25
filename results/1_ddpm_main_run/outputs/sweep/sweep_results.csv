@@ -1,0 +1,9 @@
+model,run,overrides,val_score,best_epoch,train_minutes,parameters
+diffusion,diffusion_0,"{""diffusion.down_dims"": [64, 128, 256], ""diffusion.lr"": 0.0003}",0.25136640667915344,60,31.253333333333334,5313410
+diffusion,diffusion_1,"{""diffusion.down_dims"": [64, 128, 256], ""diffusion.lr"": 0.001}",0.2284592241048813,60,31.271666666666665,5313410
+diffusion,diffusion_2,"{""diffusion.down_dims"": [128, 256, 512], ""diffusion.lr"": 0.0003}",0.24254626035690308,60,79.105,17843138
+diffusion,diffusion_3,"{""diffusion.down_dims"": [128, 256, 512], ""diffusion.lr"": 0.0001}",0.2734929323196411,60,79.09833333333333,17843138
+gru,gru_0,"{""gru.hidden_dim"": 64, ""gru.lr"": 0.001}",0.46113722838615495,20,3.8433333333333333,101378
+gru,gru_1,"{""gru.hidden_dim"": 128, ""gru.lr"": 0.001}",0.4209056257886075,20,7.088333333333334,233922
+gru,gru_2,"{""gru.hidden_dim"": 256, ""gru.lr"": 0.001}",0.386518567694048,20,12.639999999999999,671042
+gru,gru_3,"{""gru.hidden_dim"": 128, ""gru.lr"": 0.0003}",0.5420185286312172,20,8.041666666666666,233922
