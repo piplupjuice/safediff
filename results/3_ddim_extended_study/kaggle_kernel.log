@@ -1,0 +1,100 @@
+[{"stream_name":"stderr","time":6.988497427,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.988537216,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.988543401,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.988547198,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.591754217,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.59178253,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.591787675,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.591791613,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.657982408,"data":"code: /kaggle/working/safediff | models: /kaggle/input/datasets/kaggle-user/safediff-trained-models | raw-data override: auto (/kaggle/input)\n"}
+,{"stream_name":"stdout","time":16.937643674,"data":"torch 2.11.0+cu130 | CUDA available: True\n"}
+,{"stream_name":"stdout","time":16.937679942,"data":"  GPU 0: Tesla T4\n"}
+,{"stream_name":"stdout","time":16.937683563,"data":"  GPU 1: Tesla T4\n"}
+,{"stream_name":"stdout","time":16.951366327,"data":"$ /usr/bin/python3 -m pytest -q tests\n"}
+,{"stream_name":"stdout","time":34.818184223,"data":".........................................                                [100%]\n"}
+,{"stream_name":"stdout","time":34.818990898,"data":"41 passed in 15.69s\n"}
+,{"stream_name":"stdout","time":37.183283234,"data":"[-m finished in 0.3 min]\n"}
+,{"stream_name":"stdout","time":37.183313629,"data":"\n"}
+,{"stream_name":"stdout","time":37.204493798,"data":"$ /usr/bin/python3 scripts/prepare_data.py\n"}
+,{"stream_name":"stdout","time":39.696935621,"data":"[04:03:55] Preprocessing /kaggle/input -\u003e /kaggle/working/data/processed/interaction\n"}
+,{"stream_name":"stdout","time":39.720582417,"data":"[04:03:55] Found 207 recordings in 12 locations\n"}
+,{"stream_name":"stdout","time":63.275754278,"data":"[04:04:19]   DR_CHN_Merging_ZS          available= 107365\n"}
+,{"stream_name":"stdout","time":63.679540617,"data":"[04:04:19]   DR_CHN_Roundabout_LN       available=   2015\n"}
+,{"stream_name":"stdout","time":64.54753218,"data":"[04:04:20]   DR_DEU_Merging_MT          available=   3810\n"}
+,{"stream_name":"stdout","time":65.535435019,"data":"[04:04:21]   DR_DEU_Roundabout_OF       available=   4619\n"}
+,{"stream_name":"stdout","time":66.824702779,"data":"[04:04:22]   DR_USA_Intersection_EP0    available=   6638\n"}
+,{"stream_name":"stdout","time":68.250696253,"data":"[04:04:24]   DR_USA_Intersection_EP1    available=   7845\n"}
+,{"stream_name":"stdout","time":72.602090334,"data":"[04:04:28]   DR_USA_Intersection_GL     available=  60548\n"}
+,{"stream_name":"stdout","time":74.929130306,"data":"[04:04:31]   DR_USA_Intersection_MA     available=  23749\n"}
+,{"stream_name":"stdout","time":76.498866564,"data":"[04:04:32]   DR_USA_Roundabout_EP       available=   8849\n"}
+,{"stream_name":"stdout","time":80.079066923,"data":"[04:04:36]   DR_USA_Roundabout_FT       available=  49783\n"}
+,{"stream_name":"stdout","time":82.085412207,"data":"[04:04:38]   DR_USA_Roundabout_SR       available=  13541\n"}
+,{"stream_name":"stdout","time":83.374013536,"data":"[04:04:39]   TC_BGR_Intersection_VA     available=   5722\n"}
+,{"stream_name":"stdout","time":117.290834474,"data":"[04:05:13] Windows per split: train=63106, val=12258, test=14136\n"}
+,{"stream_name":"stdout","time":117.291992585,"data":"[04:05:13]   DR_CHN_Merging_ZS          train=  7066 val=  1416 test=  1518  recordings 7/2/2\n"}
+,{"stream_name":"stdout","time":117.293257946,"data":"[04:05:13]   DR_CHN_Roundabout_LN       train=  1267 val=   354 test=   394  recordings 3/1/1\n"}
+,{"stream_name":"stdout","time":117.294313105,"data":"[04:05:13]   DR_DEU_Merging_MT          train=  2991 val=   176 test=   643  recordings 11/2/2\n"}
+,{"stream_name":"stdout","time":117.295375665,"data":"[04:05:13]   DR_DEU_Roundabout_OF       train=  3234 val=   613 test=   772  recordings 8/2/2\n"}
+,{"stream_name":"stdout","time":117.296351929,"data":"[04:05:13]   DR_USA_Intersection_EP0    train=  5022 val=   855 test=   761  recordings 6/1/1\n"}
+,{"stream_name":"stdout","time":117.297393327,"data":"[04:05:13]   DR_USA_Intersection_EP1    train=  5348 val=  1050 test=  1447  recordings 4/1/1\n"}
+,{"stream_name":"stdout","time":117.298128289,"data":"[04:05:13]   DR_USA_Intersection_GL     train=  7205 val=  1359 test=  1437  recordings 42/9/9\n"}
+,{"stream_name":"stdout","time":117.298874212,"data":"[04:05:13]   DR_USA_Intersection_MA     train=  7996 val=  1069 test=   936  recordings 16/3/3\n"}
+,{"stream_name":"stdout","time":117.29961479400001,"data":"[04:05:13]   DR_USA_Roundabout_EP       train=  6764 val=   945 test=  1140  recordings 6/1/1\n"}
+,{"stream_name":"stdout","time":117.30043019,"data":"[04:05:13]   DR_USA_Roundabout_FT       train=  6973 val=  1619 test=  1408  recordings 32/7/7\n"}
+,{"stream_name":"stdout","time":117.301273823,"data":"[04:05:13]   DR_USA_Roundabout_SR       train=  6273 val=  1519 test=  2208  recordings 6/2/2\n"}
+,{"stream_name":"stdout","time":117.302013625,"data":"[04:05:13]   TC_BGR_Intersection_VA     train=  2967 val=  1283 test=  1472  recordings 2/1/1\n"}
+,{"stream_name":"stdout","time":117.302782744,"data":"[04:05:13]   train: recorded-ego overlap rate=0.0010 gap\u003c1m=0.0497 mean neighbours=6.46 velocity check median=0.039 m/s\n"}
+,{"stream_name":"stdout","time":117.303654694,"data":"[04:05:13]   val: recorded-ego overlap rate=0.0020 gap\u003c1m=0.0637 mean neighbours=6.22 velocity check median=0.042 m/s\n"}
+,{"stream_name":"stdout","time":117.304543234,"data":"[04:05:13]   test: recorded-ego overlap rate=0.0004 gap\u003c1m=0.0615 mean neighbours=6.29 velocity check median=0.043 m/s\n"}
+,{"stream_name":"stdout","time":117.305391438,"data":"[04:05:13] Stats: {'pos_std': 16.270843505859375, 'vel_std': 3.4128570556640625, 'jerk_ref': 4.099619388580322, 'progress_ref': 9.646651268005371, 'num_train_windows': 63106}\n"}
+,{"stream_name":"stdout","time":117.306220723,"data":"[04:05:13] Data checks passed.\n"}
+,{"stream_name":"stdout","time":117.906838456,"data":"[scripts/prepare_data.py finished in 1.3 min]\n"}
+,{"stream_name":"stdout","time":117.906876647,"data":"\n"}
+,{"stream_name":"stdout","time":117.95265299,"data":"recording splits identical to the training run (207 recordings)\n"}
+,{"stream_name":"stdout","time":119.981435316,"data":"['diffusion_seed0', 'diffusion_seed1', 'diffusion_seed2', 'gru_seed0', 'gru_seed1', 'gru_seed2'] ['seed0_test.npz', 'seed1_test.npz', 'seed2_test.npz']\n"}
+,{"stream_name":"stdout","time":120.009819353,"data":"[04:05:16] started pools_seed1 on GPU 0\n"}
+,{"stream_name":"stdout","time":120.014082016,"data":"[04:05:16] started pools_seed0 on GPU 1\n"}
+,{"stream_name":"stdout","time":120.017885201,"data":"[04:05:16] started pools_seed2 on GPU 0\n"}
+,{"stream_name":"stdout","time":1295.069197222,"data":"[04:24:51] finished: pools_seed0 [19m35s elapsed]\n"}
+,{"stream_name":"stdout","time":2440.098196641,"data":"[04:43:56] finished: pools_seed2 [38m40s elapsed]\n"}
+,{"stream_name":"stdout","time":2445.096329109,"data":"[04:44:01] finished: pools_seed1 [38m45s elapsed]\n"}
+,{"stream_name":"stdout","time":2445.097537368,"data":"pools finished in 38.8 min\n"}
+,{"stream_name":"stdout","time":2445.097556209,"data":"seed 0: DDIM spacing power 0.5, fp16 False\n"}
+,{"stream_name":"stdout","time":2445.097561494,"data":"seed 1: DDIM spacing power 0.5, fp16 False\n"}
+,{"stream_name":"stdout","time":2445.097565248,"data":"seed 2: DDIM spacing power 0.5, fp16 False\n"}
+,{"stream_name":"stdout","time":2445.121777192,"data":"[04:44:01] started evaluate_ext_seed1 on GPU 0\n"}
+,{"stream_name":"stdout","time":2445.126158303,"data":"[04:44:01] started evaluate_ext_seed0 on GPU 1\n"}
+,{"stream_name":"stdout","time":2445.127423518,"data":"[04:44:01] started evaluate_ext_seed2 on GPU 0\n"}
+,{"stream_name":"stdout","time":2880.152027274,"data":"[04:51:16] finished: evaluate_ext_seed0 [7m15s elapsed]\n"}
+,{"stream_name":"stdout","time":2920.151881072,"data":"[04:51:56] finished: evaluate_ext_seed2 [7m55s elapsed]\n"}
+,{"stream_name":"stdout","time":2935.149500691,"data":"[04:52:11] finished: evaluate_ext_seed1 [8m10s elapsed]\n"}
+,{"stream_name":"stdout","time":2935.151513714,"data":"evaluation finished in 8.2 min\n"}
+,{"stream_name":"stdout","time":2935.151537701,"data":"[04:49:44] seed 0 test proxy risk: medoid=7.00%, geometric_cv=6.54%, cost_cv=6.54%, safediff=6.05%, safediff_cp=5.97%, guided=8.35%, guided_cp=7.23%, oracle=5.86%, recorded_ego=5.92%\n"}
+,{"stream_name":"stdout","time":2935.151560927,"data":"[04:49:44] seed 0 test reactive risk: medoid=6.96%, geometric_cv=6.47%, cost_cv=6.49%, safediff=6.01%, safediff_cp=5.94%, guided=8.32%, guided_cp=7.20%, oracle=5.82%, recorded_ego=5.89%\n"}
+,{"stream_name":"stdout","time":2935.151567594,"data":"\n"}
+,{"stream_name":"stdout","time":2935.151573089,"data":"[04:51:13] seed 1 test proxy risk: medoid=7.27%, geometric_cv=6.58%, cost_cv=6.38%, safediff=5.93%, safediff_cp=5.90%, guided=8.40%, guided_cp=7.20%, oracle=5.69%, recorded_ego=5.92%\n"}
+,{"stream_name":"stdout","time":2935.151579285,"data":"[04:51:13] seed 1 test reactive risk: medoid=7.22%, geometric_cv=6.52%, cost_cv=6.33%, safediff=5.89%, safediff_cp=5.86%, guided=8.38%, guided_cp=7.18%, oracle=5.65%, recorded_ego=5.89%\n"}
+,{"stream_name":"stdout","time":2935.151585394,"data":"\n"}
+,{"stream_name":"stdout","time":2935.151590748,"data":"[04:50:52] seed 2 test proxy risk: medoid=7.03%, geometric_cv=6.53%, cost_cv=6.29%, safediff=5.77%, safediff_cp=5.84%, guided=8.43%, guided_cp=7.12%, oracle=5.53%, recorded_ego=5.92%\n"}
+,{"stream_name":"stdout","time":2935.151596706,"data":"[04:50:52] seed 2 test reactive risk: medoid=7.00%, geometric_cv=6.46%, cost_cv=6.23%, safediff=5.74%, safediff_cp=5.80%, guided=8.43%, guided_cp=7.10%, oracle=5.50%, recorded_ego=5.89%\n"}
+,{"stream_name":"stdout","time":2935.15160304,"data":"\n"}
+,{"stream_name":"stdout","time":2935.173008451,"data":"$ /usr/bin/python3 scripts/report_extended.py --seeds 0 1 2\n"}
+,{"stream_name":"stdout","time":3170.941424672,"data":"[04:56:07] Wrote /kaggle/working/outputs/EXTENDED_RESULTS.md\n"}
+,{"stream_name":"stdout","time":3171.790950851,"data":"[scripts/report_extended.py finished in 3.9 min]\n"}
+,{"stream_name":"stdout","time":3171.790986523,"data":"\n"}
+,{"stream_name":"stdout","time":3172.123745877,"data":"outputs: 7.5 MB | total kernel time 52.7 min\n"}
+,{"stream_name":"stderr","time":3175.283020944,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3175.283073394,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3175.438951646,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3175.438987624,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3176.226116713,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":3176.327104341,"data":"[NbConvertApp] Writing 435878 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":3178.991316569,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3179.591583546,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":3179.591608201,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":3179.591953822,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":3179.592114729,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":3179.592392535,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":3179.592615364,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":3179.592853682,"data":"[NbConvertApp] Writing 347039 bytes to __results__.html\n"}
+]

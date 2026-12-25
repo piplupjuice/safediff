@@ -1,0 +1,11 @@
+[04:44:14] seed 0: smoothing window 21 (val jerk 44.1 -> 2.8 m/s^3)
+[04:44:52] seed 0: scored main pools (46 s)
+[04:44:56] seed 0: K=4 medoid=7.11%, geometric_cv=6.68%, cost_cv=6.71%, safediff=6.35%, safediff_cp=6.39%, oracle=6.27%
+[04:45:04] seed 0: K=8 medoid=7.10%, geometric_cv=6.56%, cost_cv=6.59%, safediff=6.19%, safediff_cp=6.15%, oracle=6.03%
+[04:45:24] seed 0: K=16 medoid=7.00%, geometric_cv=6.54%, cost_cv=6.54%, safediff=6.05%, safediff_cp=5.97%, oracle=5.86%
+[04:46:53] seed 0: K=32 medoid=6.99%, geometric_cv=6.52%, cost_cv=6.44%, safediff=5.96%, safediff_cp=5.92%, oracle=5.72%
+[04:48:52] seed 0: guidance step size 0.3 (feasible: False)
+[04:49:10] seed 0: reactive re-simulation done (304 s)
+[04:49:44] seed 0 test proxy risk: medoid=7.00%, geometric_cv=6.54%, cost_cv=6.54%, safediff=6.05%, safediff_cp=5.97%, guided=8.35%, guided_cp=7.23%, oracle=5.86%, recorded_ego=5.92%
+[04:49:44] seed 0 test reactive risk: medoid=6.96%, geometric_cv=6.47%, cost_cv=6.49%, safediff=6.01%, safediff_cp=5.94%, guided=8.32%, guided_cp=7.20%, oracle=5.82%, recorded_ego=5.89%
+[04:51:11] seed 0: extended evaluation written (425 s)

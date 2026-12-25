@@ -1,0 +1,16 @@
+[04:05:41] seed 2 spacing power 0.4: val-subset minADE_8 0.2378
+[04:05:47] seed 2 spacing power 0.5: val-subset minADE_8 0.2353
+[04:05:54] seed 2 spacing power 0.6: val-subset minADE_8 0.2374
+[04:06:00] seed 2 spacing power 1.0: val-subset minADE_8 0.3068
+[04:06:04] seed 2: fp16 sampling off ({'amp': False, 'mean_abs_diff_m': 0.013183948583900928, 'tolerance_m': 0.01})
+[04:11:50] seed 2 val_main: 5m47s
+[04:18:13] seed 2 test_main: 6m23s
+[04:21:17] seed 2 val_guided0: 3m04s
+[04:24:39] seed 2 test_guided0: 3m22s
+[04:27:38] seed 2 val_guided1: 2m58s
+[04:31:04] seed 2 test_guided1: 3m26s
+[04:34:03] seed 2 val_guided2: 2m59s
+[04:37:29] seed 2 test_guided2: 3m26s
+[04:40:28] seed 2 val_guided3: 2m59s
+[04:43:54] seed 2 test_guided3: 3m26s
+[04:43:54] seed 2: pools written to /kaggle/working/outputs/pools
